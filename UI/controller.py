@@ -59,5 +59,15 @@ class Controller:
         self._view.page.update()
 
     """Implementare la parte di ricerca del cammino minimo"""
-    # TODO
+    def handle_cammino_minimo(self):
+        soglia = float(self._view.txt_soglia.value)
+        sol_parz,mi=self._model.ricorsivo(soglia,[],float("inf"),0,[])
+        h1=sol_parz[0]
+        h2=sol_parz[-1]
+        net=Model.facile(soglia)
+        self._view.lista_visualizzazione_3.controls.clear()
+        self._view.lista_visualizzazione_2.controls.append(ft.Text(f"[ {h1.id}]: {h1.nome}({h1.citta})--> [{h2.id}] {h2.nome}({h2.citta})[{mi}]"))
+        self._view.page.update()
+
+
 
